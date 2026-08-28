@@ -57,7 +57,7 @@ The benchmark is built on public-domain pre-1878 newspapers from the Bibliothèq
 
 **Paragraph level.** We extracted the paragraph regions directly from the BnL collection and annotated them ourselves, including the gold-standard (>99% verified) test set. The paragraph dataset and its splits are an original contribution of this work.
 
-Links to the data and our standardized splits will be added here on release.
+Links to the data and our standardized splits : https://zenodo.org/records/22144025
 
 Source collection: https://data.bnl.lu/data/historical-newspapers/
 
