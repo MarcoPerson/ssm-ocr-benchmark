@@ -1,0 +1,14 @@
+# Versions used to produce the results (Python 3.10, CUDA 12.1). Install PyTorch first:
+#   pip install torch==2.2.2 torchvision==0.17.2 --index-url https://download.pytorch.org/whl/cu121
+numpy==1.24.3
+opencv-python==4.11.0.86
+pillow==11.0.0
+editdistance==0.8.1
+fonttools==4.60.1
+matplotlib==3.10.6
+tqdm==4.67.1
+tensorboard==2.20.0
+wandb==0.27.0          # optional: only used with --wandb
+# Mamba kernels (compiled for your GPU; need nvcc, e.g. conda install nvidia::cuda-toolkit=12.1):
+causal-conv1d==1.5.0.post8
+mamba-ssm==2.1.0

@@ -1,0 +1,37 @@
+ssm-ocr-benchmark
+=================
+
+Code accompanying "State-Space Models vs. Transformers & BiLSTMs" (ICDAR 2026, arXiv:2604.00725).
+
+The code written for this project (configs/, main.py, trainers/mamba_ar.py, trainers/mamba_nar.py,
+models/mamba_models.py except the parts listed below, tools/) is released under the Apache License 2.0 (see LICENSE).
+
+It reuses and adapts the following third-party code, which keeps its own license and copyright notices.
+
+1. DAN codebase (CeCILL-C)
+   Source: the Document Attention Network code of D. Coquenet, C. Chatelain and T. Paquet, LITIS
+           (https://github.com/FactoDeepLearning/DAN).
+   Copyright Universite de Rouen Normandie, INSA Rouen, tutelles du laboratoire LITIS.
+   License: CeCILL-C (see LICENSE-CECILL-C.md). These files are modified versions of the original files; they keep
+   their CeCILL-C header and stay under CeCILL-C:
+
+       core/generic_dataset_manager.py     core/generic_training_manager.py    core/metric_manager.py
+       core/ocr_dataset_manager.py         core/ocr_manager.py                 core/ocr_utils.py
+       core/scheduler.py                   core/transforms.py                  core/utils.py
+       models/fcn_encoder.py               trainers/mamba_ctc.py
+
+   CeCILL-C is a file-level (weak) copyleft license: modifications of these files must be distributed under
+   CeCILL-C, while the other files of this repository, which only import them, are under the Apache License 2.0.
+   The same CNN encoder (models/fcn_encoder.py) is shared by all the models of the benchmark.
+
+2. Mamba (Apache License 2.0)
+   Source: https://github.com/state-spaces/mamba, Copyright (c) 2023, Albert Gu, Tri Dao.
+   models/mamba_models.py contains blocks adapted from mamba_ssm/models/mixer_seq_simple.py
+   (create_block, _init_weights, MixerModel). The Mamba layers themselves are imported from the `mamba_ssm` package.
+
+Data
+----
+The datasets are not part of this repository. They are distributed on Zenodo (https://zenodo.org/records/22144025)
+under the Creative Commons Attribution 4.0 International license. The line-level labels come from the
+Bibliotheque nationale du Luxembourg (BnL) ground-truth pack and the paragraph-level images from the BnL ML starter
+pack (https://data.bnl.lu/data/historical-newspapers/); please acknowledge the BnL when you use them.
