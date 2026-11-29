@@ -1,31 +1,58 @@
-# State-Space Models vs. Transformers & BiLSTMs
+<h2 align="center">
+  State-Space Models vs. Transformers &amp; BiLSTMs: A Benchmark for Historical Newspaper OCR
+</h2>
 
-**A Benchmark of State-Space Models vs. Transformers and BiLSTM-based Models for Historical Newspaper OCR**
+<p align="center">
+  <a href="LICENSE">
+    <img alt="license" src="https://img.shields.io/badge/license-apache%202.0-blue?style=for-the-badge">
+  </a>
 
-[![arXiv](https://img.shields.io/badge/arXiv-2604.00725-b31b1b.svg)](https://arxiv.org/abs/2604.00725)
-[![Data](https://img.shields.io/badge/data-Zenodo-blue.svg)](https://zenodo.org/records/22144025)
+  <a href="https://arxiv.org/abs/2604.00725">
+    <img alt="arxiv" src="https://img.shields.io/badge/-paper-gray?style=for-the-badge&logo=arxiv&labelColor=red">
+  </a>
 
-Accepted at ICDAR 2026. This repository contains the code of the three Mamba OCR models of the paper (Mamba-AR,
+  <a href="https://zenodo.org/records/24636753">
+    <img alt="weights" src="https://img.shields.io/badge/-weights-blue?style=for-the-badge&logo=zenodo&logoColor=white&labelColor=0B6BAE&color=1682D4">
+  </a>
+
+  <a href="https://zenodo.org/records/22144025">
+    <img alt="data" src="https://img.shields.io/badge/-data-blue?style=for-the-badge&logo=zenodo&logoColor=white&labelColor=0B6BAE&color=1682D4">
+  </a>
+
+  <a href="https://huggingface.co/spaces/MarcoPerson/ssm-ocr-benchmark">
+    <img alt="space" src="https://img.shields.io/badge/-SPACE-orange?style=for-the-badge&logo=huggingface&logoColor=white&labelColor=FF5500&color=orange">
+  </a>
+</p>
+
+<p align="center">
+  📄 This is the official implementation of the paper:
+  <br>
+  <a href="https://arxiv.org/abs/2604.00725">A Benchmark of State-Space Models vs. Transformers and BiLSTM-based Models for Historical Newspaper OCR</a>
+</p>
+
+<p align="center">
+  Merveilles Agbeti-Messan, Stéphane Nicolas, Pierrick Tranouez, Clément Chatelain and Thierry Paquet
+</p>
+
+<p align="center">
+  LITIS UR4108, University of Rouen Normandy
+  <br>
+  🏆 Best Paper Award, ICDAR 2026
+</p>
+
+This repository contains the code of the three Mamba OCR models of the paper (Mamba-AR,
 Mamba-NAR and Mamba-CTC), the training and evaluation pipeline, the configuration of every experiment, and a tool that
 checks released checkpoints against the code.
-
-```
-                                ┌─► Mamba-AR   connector ─► Mamba decoder, one character at a time        (cross-entropy)
-text-line / paragraph image ─► CNN encoder ─┼─► Mamba-NAR  connector ─► learned queries + cross-attention ─► Mamba   (cross-entropy)
-                                └─► Mamba-CTC  4 bidirectional Mamba blocks, one prediction per column     (CTC)
-```
-
-## Authors
-
-Merveilles Agbeti-Messan, Clément Chatelain, Pierrick Tranouez, Stéphane Nicolas, Thierry Paquet.
-
-Contact: LITIS UR4108, University of Rouen Normandy.
 
 ## Key results
 
 - Line level: about 2% CER for all neural models. Mamba-AR matches DAN at 1.83% CER while running 2.9x faster.
 - Paragraph level: Mamba-AR is within 0.83% CER of DAN (6.07% vs 5.24%) and runs 2.05x faster.
 - Memory at 1,000-character sequences: Mamba grows by 1.26x, DAN by 2.30x.
+
+<p align="center">
+  <img src="assets/tradeoff.png" alt="Accuracy-efficiency trade-off of the models on line-level Antiqua and Fraktur recognition: character error rate against inference latency" width="640">
+</p>
 
 All tables, the baselines (VAN, DAN, DANIEL, TrOCR, PERO-OCR, Tesseract, Gemini) and the analyses are in the paper, which
 is the reference for every result. This repository releases the Mamba models; it does not contain the baselines.
@@ -118,7 +145,12 @@ from their original format: the labels came out identical.
 
 ## Checkpoints
 
-> **Test link:** `https://example.org/ssm-ocr-benchmark/checkpoints.zip` (placeholder, the weights will be on Zenodo).
+The weights are on Zenodo: https://zenodo.org/records/24636753 (DOI 10.5281/zenodo.24636753). They are shared as a
+reference for the community.
+
+```bash
+wget "https://zenodo.org/records/24636753/files/checkpoints.zip?download=1" -O checkpoints.zip
+```
 
 Extract the archive at the root of the repository:
 
@@ -148,7 +180,7 @@ matters: two charsets of the same size load without error but decode wrong chara
 under the Antiqua config.
 
 The weights of two baselines of the paper, DAN and VAN, for the same three datasets
-(`baselines/{dan,van}_{antiqua,fraktur,paragraph_1_10}/best.pt`) are provided in a second archive, `baselines.zip`.
+(`baselines/{dan,van}_{antiqua,fraktur,paragraph_1_10}/best.pt`) are provided in a second archive, [`baselines.zip`](https://zenodo.org/records/24636753/files/baselines.zip?download=1) (same Zenodo record).
 They are meant to be loaded with the original code of these models: this repository does not contain it.
 
 ### Pre-trained encoder
@@ -264,14 +296,17 @@ the best epoch on `valid` during training.
 If you use this code or the data, please cite:
 
 ```bibtex
-@inproceedings{agbeti2026ssmocr,
-  title         = {State-Space Models vs. Transformers \& BiLSTMs},
-  author        = {Agbeti-Messan, Komlan Epe-Nsin Merveilles and Chatelain, Cl{\'e}ment and Tranouez, Pierrick and Nicolas, St{\'e}phane and Paquet, Thierry},
-  booktitle     = {International Conference on Document Analysis and Recognition (ICDAR)},
-  year          = {2026},
-  eprint        = {2604.00725},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CV}
+@inproceedings{agbetimessan2026benchmark,
+  author    = {Agbeti-Messan, Merveilles and Paquet, Thierry and Chatelain, Cl{\'e}ment and Tranouez, Pierrick and Nicolas, St{\'e}phane},
+  editor    = {Fink, Gernot A. and Forn{\'e}s, Alicia and Kise, Koichi and Lopresti, Daniel},
+  title     = {A Benchmark of State-Space Models vs. Transformers and {BiLSTM}-Based Models for Historical Newspaper {OCR}},
+  booktitle = {Document Analysis and Recognition -- {ICDAR} 2026},
+  year      = {2027},
+  publisher = {Springer Nature Switzerland},
+  address   = {Cham},
+  pages     = {663--680},
+  isbn      = {978-3-032-36023-6},
+  doi       = {10.1007/978-3-032-36023-6_38}
 }
 ```
 
