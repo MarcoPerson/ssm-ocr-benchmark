@@ -1,0 +1,11 @@
+# Weights, data and run outputs
+checkpoints/
+data/
+outputs/
+wandb/
+*.pt
+*.pth
+
+# Python
+__pycache__/
+*.pyc
