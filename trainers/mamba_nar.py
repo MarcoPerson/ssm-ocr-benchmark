@@ -76,9 +76,14 @@ class MambaNARManager(OCRManager):
             conf, pred = probs.max(dim=-1)  # (B, L), (B, L)
             pred = pred.detach().cpu().numpy()
 
-            # Optional: cut per-sample using y_len so score length matches GT
-            pred_trim = [pred[i, :y_len[i]] for i in range(x.size(0))]
-            str_x = [LM_ind_to_str(self.dataset.charset, t, oov_symbol="") for t in pred_trim]
+            # How the 500 slots are cut into a transcription (training_params["nar_length"]):
+            #   "oracle": keep the first y_len slots, y_len being the true length of the line (default, as in the paper)
+            #   "none":   keep every slot; special tokens (end, padding) are skipped
+            #   "end":    stop at the first end token, like the autoregressive decoder (no ground truth needed)
+            mode = self.params["training_params"].get("nar_length", "oracle")
+            if mode == "oracle":
+                pred = [pred[i, :y_len[i]] for i in range(x.size(0))]
+            str_x = [LM_ind_to_str(self.dataset.charset, t, oov_symbol="", stop_at_end=(mode == "end")) for t in pred]
             confidence_scores = [c.item() for c in conf.flatten()]
 
         process_time = time.time() - start_time

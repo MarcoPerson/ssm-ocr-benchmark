@@ -55,6 +55,9 @@ The decoders are defined in [`models/mamba_models.py`](models/mamba_models.py) (
 | `trainers/` | training and decoding loops: `mamba_ar.py`, `mamba_nar.py`, `mamba_ctc.py` |
 | `core/` | generic training manager, dataset manager, metrics, augmentation |
 | `tools/prepare_dataset.py` | converts the Zenodo archives to the folder layout read by the code |
+| `predict.py` | transcribes line images with a Mamba-CTC or Mamba-NAR checkpoint (command line or Python) |
+| `norm_stats.json` | mean and standard deviation of the training images, used by `predict.py` |
+| `tools/compute_norm_stats.py` | computes `norm_stats.json` from the datasets |
 | `tools/verify_checkpoints.py` | checks checkpoints against the code and configs |
 | `tools/generate_synthetic.py` | renders the texts of a dataset with random fonts to make synthetic line / paragraph datasets |
 | `tools/resize_dpi.py` | resamples images from one resolution to another (e.g. 300 to 150 DPI) |
@@ -198,6 +201,28 @@ written to `outputs/<experiment>/results/`.
 | `--run-name` | name of the run in the logs and in Weights & Biases (default: the config name) |
 | `--set KEY=VALUE` | override one setting of the config, e.g. `--set training_params.optimizers.all.args.lr=5e-5` (repeatable) |
 | `--test-batch-size` | override the evaluation batch size of the config |
+
+### Inference
+
+`predict.py` transcribes one or several line images with a Mamba-CTC or Mamba-NAR checkpoint, without any dataset:
+
+```bash
+python predict.py --model ctc --script antiqua --checkpoint checkpoints/mamba_ctc_antiqua/best.pt line1.png line2.png
+```
+
+or from Python:
+
+```python
+from PIL import Image
+from predict import load_recognizer
+
+recognizer = load_recognizer("nar", "fraktur", "checkpoints/mamba_nar_fraktur/best.pt")
+print(recognizer.transcribe(Image.open("line.png")))
+```
+
+Images are prepared as at evaluation time (RGB, normalised with the statistics of `norm_stats.json`, padded to the
+minimum size of the config). The models run on a GPU; with `--device cpu` the Mamba layers use their plain-PyTorch
+reference implementation, which gives the same output but is much slower.
 
 ### Experiments
 
